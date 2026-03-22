@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+  <rect width="980" height="560" fill="#0f172a"/>
+  <rect x="18" y="18" width="944" height="524" rx="14" fill="#111827" stroke="#1f2937"/>
+  <rect x="18" y="18" width="944" height="42" rx="14" fill="#1f2937"/>
+  <circle cx="42" cy="39" r="7" fill="#ef4444"/>
+  <circle cx="64" cy="39" r="7" fill="#f59e0b"/>
+  <circle cx="86" cy="39" r="7" fill="#22c55e"/>
+  <text x="120" y="44" fill="#cbd5e1" font-size="18" font-family="Consolas, 'Courier New', monospace">PowerShell - network demo</text>
+  <g fill="#e5e7eb" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">
+    <text x="36" y="96">
+      <tspan x="36" dy="0">&gt; python cli.py --demo --format text</tspan>
+      <tspan x="36" dy="32" fill="#93c5fd">Network Analyzer ARP - Summary</tspan>
+      <tspan x="36" dy="28">==============================</tspan>
+      <tspan x="36" dy="28">Total packets : 30</tspan>
+      <tspan x="36" dy="28">Threats       : 3</tspan>
+      <tspan x="36" dy="28">ARP entries   : 7</tspan>
+      <tspan x="36" dy="36" fill="#fca5a5">- CRITICAL: ARP Cache Poisoning | source=de:ad:be:ef:00:01</tspan>
+      <tspan x="36" dy="28" fill="#fdba74">- HIGH: Port Scan Detected | source=203.0.113.5</tspan>
+      <tspan x="36" dy="28" fill="#fdba74">- HIGH: Suspected DNS Exfiltration | source=192.168.1.20</tspan>
+      <tspan x="36" dy="36" fill="#a7f3d0">IP Address       MAC Address        Status</tspan>
+      <tspan x="36" dy="28">10.0.0.1         ff:ee:dd:cc:bb:01  stable</tspan>
+      <tspan x="36" dy="28">192.168.1.1      aa:bb:cc:dd:ee:01  conflict detected</tspan>
+      <tspan x="36" dy="28">192.168.1.2      aa:bb:cc:dd:ee:05  stable</tspan>
+      <tspan x="36" dy="28">192.168.1.5      aa:bb:cc:dd:ee:06  stable</tspan>
+      <tspan x="36" dy="28">192.168.1.10     aa:bb:cc:dd:ee:02  stable</tspan>
+    </text>
+  </g>
+</svg>

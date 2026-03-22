@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500">
+  <rect width="980" height="500" fill="#07131f"/>
+  <rect x="18" y="18" width="944" height="464" rx="14" fill="#0f172a" stroke="#1e293b"/>
+  <rect x="18" y="18" width="944" height="42" rx="14" fill="#1f2937"/>
+  <circle cx="42" cy="39" r="7" fill="#ef4444"/>
+  <circle cx="64" cy="39" r="7" fill="#f59e0b"/>
+  <circle cx="86" cy="39" r="7" fill="#22c55e"/>
+  <text x="120" y="44" fill="#cbd5e1" font-size="18" font-family="Consolas, 'Courier New', monospace">PowerShell - scan preview</text>
+  <g fill="#e5e7eb" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">
+    <text x="36" y="96">
+      <tspan x="36" dy="0">&gt; python cli.py --scan-range 192.168.1.0/28 --demo-scan</tspan>
+      <tspan x="36" dy="32" fill="#93c5fd">Network Analyzer ARP - Scan Summary</tspan>
+      <tspan x="36" dy="28">===================================</tspan>
+      <tspan x="36" dy="28">Target range : 192.168.1.0/28</tspan>
+      <tspan x="36" dy="28">Scan mode    : demo-scan</tspan>
+      <tspan x="36" dy="28">Hosts found  : 4</tspan>
+      <tspan x="36" dy="28">Note         : Scapy is not available, so sample hosts are shown.</tspan>
+      <tspan x="36" dy="36" fill="#a7f3d0">IP Address       MAC Address        Host            Status</tspan>
+      <tspan x="36" dy="28">192.168.1.1      aa:bb:cc:dd:ee:01  gateway         demo-host</tspan>
+      <tspan x="36" dy="28">192.168.1.2      aa:bb:cc:dd:ee:05  lab-switch      demo-host</tspan>
+      <tspan x="36" dy="28">192.168.1.5      aa:bb:cc:dd:ee:06  student-laptop  demo-host</tspan>
+      <tspan x="36" dy="28">192.168.1.10     aa:bb:cc:dd:ee:02  workstation     demo-host</tspan>
+    </text>
+  </g>
+</svg>
