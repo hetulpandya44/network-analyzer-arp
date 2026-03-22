@@ -1,0 +1,436 @@
+{
+  "stats": {
+    "total_packets": 30,
+    "total_threats": 3,
+    "critical": 1,
+    "high": 2,
+    "medium": 0,
+    "arp_entries": 7,
+    "capture_active": false,
+    "scapy_available": false,
+    "analyzed_at": "2026-03-22 19:25:25",
+    "capture_message": "Capture is idle."
+  },
+  "threats": [
+    {
+      "id": "ARP-192168101-demo",
+      "type": "ARP Cache Poisoning",
+      "severity": "CRITICAL",
+      "source": "de:ad:be:ef:00:01",
+      "target_ip": "192.168.1.1",
+      "old_mac": "aa:bb:cc:dd:ee:01",
+      "new_mac": "de:ad:be:ef:00:01",
+      "mitre_id": "T1557.002",
+      "mitre_name": "ARP Cache Poisoning / MITM",
+      "detail": "Gateway IP 192.168.1.1 changed MAC unexpectedly",
+      "status": "OPEN",
+      "detected_at": "2026-03-22 19:25:25"
+    },
+    {
+      "id": "SCAN-20301135-demo",
+      "type": "Port Scan Detected",
+      "severity": "HIGH",
+      "source": "203.0.113.5",
+      "target": "192.168.1.100",
+      "ports_hit": 16,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "detail": "203.0.113.5 scanned ports 20 to 35 in a short burst",
+      "status": "OPEN",
+      "detected_at": "2026-03-22 19:25:25"
+    },
+    {
+      "id": "DNS-192168120-demo",
+      "type": "Suspected DNS Exfiltration",
+      "severity": "HIGH",
+      "source": "192.168.1.20",
+      "query": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.evil-c2.com",
+      "label_len": 55,
+      "mitre_id": "T1048.003",
+      "mitre_name": "Exfiltration Over DNS",
+      "detail": "Long DNS subdomain looked unusual for a normal workstation",
+      "status": "OPEN",
+      "detected_at": "2026-03-22 19:25:25"
+    }
+  ],
+  "packets": [
+    {
+      "protocol": "DNS",
+      "src_ip": "192.168.1.20",
+      "dst_ip": "8.8.8.8",
+      "length": 120,
+      "query": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.evil-c2.com",
+      "info": "DNS Query: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.evil-c2.com",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 35,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:35 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 34,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:34 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 33,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:33 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 32,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:32 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 31,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:31 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 30,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:30 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 29,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:29 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 28,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:28 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 27,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:27 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 26,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:26 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 25,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:25 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 24,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:24 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 23,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:23 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 22,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:22 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 21,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:21 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "203.0.113.5",
+      "dst_ip": "192.168.1.100",
+      "src_port": 55000,
+      "dst_port": 20,
+      "flags": "SYN",
+      "length": 44,
+      "info": "TCP 203.0.113.5 -> 192.168.1.100:20 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.1",
+      "src_mac": "de:ad:be:ef:00:01",
+      "dst_ip": "192.168.1.10",
+      "op": "reply",
+      "length": 42,
+      "info": "Suspicious ARP reply: 192.168.1.1 claimed by de:ad:be:ef:00:01"
+    },
+    {
+      "protocol": "UDP",
+      "src_ip": "192.168.1.20",
+      "dst_ip": "192.168.1.1",
+      "src_port": 12345,
+      "dst_port": 53,
+      "length": 72,
+      "info": "UDP 192.168.1.20:12345 -> 192.168.1.1:53",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "ICMP",
+      "src_ip": "192.168.1.1",
+      "dst_ip": "192.168.1.10",
+      "icmp_type": "Echo Request",
+      "length": 84,
+      "info": "ICMP Echo Request: 192.168.1.1 -> 192.168.1.10",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "HTTP",
+      "src_ip": "192.168.1.10",
+      "dst_ip": "93.184.216.34",
+      "src_port": 50000,
+      "dst_port": 80,
+      "flags": "PSH ACK",
+      "length": 512,
+      "info": "HTTP GET /index.html",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "DNS",
+      "src_ip": "192.168.1.20",
+      "dst_ip": "8.8.8.8",
+      "length": 68,
+      "query": "google.com",
+      "info": "DNS Query: google.com",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "protocol": "TCP",
+      "src_ip": "192.168.1.10",
+      "dst_ip": "8.8.8.8",
+      "src_port": 54321,
+      "dst_port": 443,
+      "flags": "SYN",
+      "length": 60,
+      "info": "TCP 192.168.1.10 -> 8.8.8.8:443 [SYN]",
+      "time": "2026-03-22 19:25:25"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "10.0.0.1",
+      "src_mac": "ff:ee:dd:cc:bb:01",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 10.0.0.1 is-at ff:ee:dd:cc:bb:01"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.100",
+      "src_mac": "aa:bb:cc:dd:ee:04",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 192.168.1.100 is-at aa:bb:cc:dd:ee:04"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.20",
+      "src_mac": "aa:bb:cc:dd:ee:03",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 192.168.1.20 is-at aa:bb:cc:dd:ee:03"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.10",
+      "src_mac": "aa:bb:cc:dd:ee:02",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 192.168.1.10 is-at aa:bb:cc:dd:ee:02"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.5",
+      "src_mac": "aa:bb:cc:dd:ee:06",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 192.168.1.5 is-at aa:bb:cc:dd:ee:06"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.2",
+      "src_mac": "aa:bb:cc:dd:ee:05",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 192.168.1.2 is-at aa:bb:cc:dd:ee:05"
+    },
+    {
+      "time": "2026-03-22 19:25:25",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.1",
+      "src_mac": "aa:bb:cc:dd:ee:01",
+      "dst_ip": "broadcast",
+      "op": "reply",
+      "length": 42,
+      "info": "ARP reply: 192.168.1.1 is-at aa:bb:cc:dd:ee:01"
+    }
+  ],
+  "proto_dist": [
+    {
+      "protocol": "TCP",
+      "count": 17
+    },
+    {
+      "protocol": "ARP",
+      "count": 8
+    },
+    {
+      "protocol": "DNS",
+      "count": 2
+    },
+    {
+      "protocol": "HTTP",
+      "count": 1
+    },
+    {
+      "protocol": "ICMP",
+      "count": 1
+    },
+    {
+      "protocol": "UDP",
+      "count": 1
+    }
+  ],
+  "arp_table": [
+    {
+      "ip": "10.0.0.1",
+      "mac": "ff:ee:dd:cc:bb:01",
+      "status": "stable"
+    },
+    {
+      "ip": "192.168.1.1",
+      "mac": "aa:bb:cc:dd:ee:01",
+      "status": "conflict detected"
+    },
+    {
+      "ip": "192.168.1.2",
+      "mac": "aa:bb:cc:dd:ee:05",
+      "status": "stable"
+    },
+    {
+      "ip": "192.168.1.5",
+      "mac": "aa:bb:cc:dd:ee:06",
+      "status": "stable"
+    },
+    {
+      "ip": "192.168.1.10",
+      "mac": "aa:bb:cc:dd:ee:02",
+      "status": "stable"
+    },
+    {
+      "ip": "192.168.1.20",
+      "mac": "aa:bb:cc:dd:ee:03",
+      "status": "stable"
+    },
+    {
+      "ip": "192.168.1.100",
+      "mac": "aa:bb:cc:dd:ee:04",
+      "status": "stable"
+    }
+  ]
+}

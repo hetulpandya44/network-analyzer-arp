@@ -1,0 +1,13 @@
+Network Analyzer ARP - Scan Summary
+===================================
+Target range : 192.168.1.0/28
+Scan mode    : demo-scan
+Hosts found  : 4
+Note         : Scapy is not available in this environment, so sample host data is shown.
+
+IP Address       MAC Address        Host            Status
+-----------------------------------------------------------------
+192.168.1.1      aa:bb:cc:dd:ee:01  gateway         demo-host
+192.168.1.2      aa:bb:cc:dd:ee:05  lab-switch      demo-host
+192.168.1.5      aa:bb:cc:dd:ee:06  student-laptop  demo-host
+192.168.1.10     aa:bb:cc:dd:ee:02  workstation     demo-host
