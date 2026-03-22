@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Analyzer ARP</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --accent: #0b7285;
+      --danger: #c92a2a;
+      --warning: #e67700;
+      --ok: #2b8a3e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #0b7285, #0f5132);
+      color: white;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    button, input {
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--panel);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2, .panel h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .big-number {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .critical { background: #ffe3e3; color: var(--danger); }
+    .high { background: #fff3bf; color: var(--warning); }
+    .stable { background: #d3f9d8; color: var(--ok); }
+    .conflict { background: #ffe3e3; color: var(--danger); }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .message {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Network Analyzer with ARP</h1>
+    <p>A simple Flask dashboard for demo traffic, ARP mapping, and basic scan summaries.</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button class="primary" onclick="runDemo()">Run Demo Traffic</button>
+      <button onclick="refreshData()">Refresh</button>
+      <button onclick="clearData()">Clear</button>
+      <input id="scanRange" value="192.168.1.0/28" aria-label="Scan range">
+      <button onclick="runScan()">Demo Scan</button>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h2>Total Packets</h2><div class="big-number" id="totalPackets">0</div></div>
+      <div class="card"><h2>Threats</h2><div class="big-number" id="totalThreats">0</div></div>
+      <div class="card"><h2>ARP Entries</h2><div class="big-number" id="arpEntries">0</div></div>
+      <div class="card"><h2>Scapy Ready</h2><div class="big-number" id="scapyReady">No</div></div>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Threats</h2>
+        <div class="message" id="statusMessage">Loading current demo results...</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Type</th>
+              <th>Source</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="threatBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>ARP Table</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>IP</th>
+              <th>MAC</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="arpBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>Recent Packets</h2>
+      <pre id="packetLog">No packets yet.</pre>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>Last Scan</h2>
+      <pre id="scanOutput">Run a demo scan to see IP and MAC mappings.</pre>
+    </section>
+  </main>
+
+  <script>
+    async function refreshData() {
+      const response = await fetch("/api/results");
+      const data = await response.json();
+      render(data);
+    }
+
+    async function runDemo() {
+      const response = await fetch("/api/simulate", { method: "POST" });
+      const payload = await response.json();
+      render(payload.data);
+      document.getElementById("statusMessage").textContent = "Demo traffic loaded.";
+    }
+
+    async function clearData() {
+      await fetch("/api/clear", { method: "POST" });
+      await refreshData();
+      document.getElementById("scanOutput").textContent = "State cleared.";
+    }
+
+    async function runScan() {
+      const range = document.getElementById("scanRange").value;
+      const response = await fetch(`/api/scan?range=${encodeURIComponent(range)}&demo=1`);
+      const payload = await response.json();
+      if (!payload.ok) {
+        document.getElementById("scanOutput").textContent = payload.error;
+        return;
+      }
+      const lines = [
+        `Target range : ${payload.data.network}`,
+        `Mode         : ${payload.data.mode}`,
+        `Hosts found  : ${payload.data.count}`,
+        `Note         : ${payload.data.message}`,
+        "",
+      ];
+      payload.data.hosts.forEach((host) => {
+        lines.push(`${host.ip}  ${host.mac}  ${host.host}  ${host.status}`);
+      });
+      document.getElementById("scanOutput").textContent = lines.join("\n");
+    }
+
+    function render(data) {
+      document.getElementById("totalPackets").textContent = data.stats.total_packets;
+      document.getElementById("totalThreats").textContent = data.stats.total_threats;
+      document.getElementById("arpEntries").textContent = data.stats.arp_entries;
+      document.getElementById("scapyReady").textContent = data.stats.scapy_available ? "Yes" : "No";
+
+      const threatBody = document.getElementById("threatBody");
+      threatBody.innerHTML = "";
+      if (!data.threats.length) {
+        threatBody.innerHTML = "<tr><td colspan='4'>No threats detected.</td></tr>";
+      } else {
+        data.threats.forEach((threat) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td><span class="badge ${threat.severity === "CRITICAL" ? "critical" : "high"}">${threat.severity}</span></td>
+            <td>${escapeHtml(threat.type)}</td>
+            <td>${escapeHtml(threat.source || "-")}</td>
+            <td>${escapeHtml(threat.detail || "")}</td>
+          `;
+          threatBody.appendChild(row);
+        });
+      }
+
+      const arpBody = document.getElementById("arpBody");
+      arpBody.innerHTML = "";
+      if (!data.arp_table.length) {
+        arpBody.innerHTML = "<tr><td colspan='3'>No ARP entries found.</td></tr>";
+      } else {
+        data.arp_table.forEach((row) => {
+          const statusClass = row.status === "conflict detected" ? "conflict" : "stable";
+          const tableRow = document.createElement("tr");
+          tableRow.innerHTML = `
+            <td>${escapeHtml(row.ip)}</td>
+            <td>${escapeHtml(row.mac)}</td>
+            <td><span class="badge ${statusClass}">${escapeHtml(row.status)}</span></td>
+          `;
+          arpBody.appendChild(tableRow);
+        });
+      }
+
+      const packetLines = data.packets.slice(0, 10).map((packet) => {
+        return `[${packet.time}] ${packet.protocol} - ${packet.info}`;
+      });
+      document.getElementById("packetLog").textContent = packetLines.join("\n") || "No packets yet.";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    refreshData();
+  </script>
+</body>
+</html>
